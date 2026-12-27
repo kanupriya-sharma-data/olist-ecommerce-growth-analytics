@@ -1,6 +1,6 @@
 {
   "data_source": "demo",
-  "run_utc": "2026-12-27T10:05:34+00:00",
+  "run_utc": "2026-12-27T10:50:27+00:00",
   "orders": 29602,
   "customers": 28755,
   "revenue": 3101428.0,
@@ -8,5 +8,5 @@
   "last_date": "2018-08-30",
   "validation_passed": 26,
   "validation_total": 26,
-  "runtime_s": 12.8
+  "runtime_s": 11.0
 }

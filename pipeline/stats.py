@@ -27,7 +27,7 @@ def two_prop_ztest(x1, n1, x2, n2):
 
 def run_h1(con) -> dict:
     df = con.execute("""SELECT is_late, review_score FROM fact_orders
-                        WHERE delivered_ts IS NOT NULL AND review_score IS NOT NULL""").fetchdf()
+                        WHERE delivered_ts IS NOT NULL AND review_score IS NOT NULL ORDER BY order_id""").fetchdf()
     late = df[df.is_late == 1].review_score.to_numpy(float)
     ontime = df[df.is_late == 0].review_score.to_numpy(float)
     t = st.ttest_ind(late, ontime, equal_var=False)               # Welch
@@ -46,7 +46,7 @@ def run_h1(con) -> dict:
 
     # regression: review<=2 ~ late + delivery_days_vs_estimate + freight  (logit)
     d2 = con.execute("""SELECT (review_score<=2)::INT AS low, is_late, freight_value, items_value
-                        FROM fact_orders WHERE delivered_ts IS NOT NULL AND review_score IS NOT NULL""").fetchdf()
+                        FROM fact_orders WHERE delivered_ts IS NOT NULL AND review_score IS NOT NULL ORDER BY order_id""").fetchdf()
     X = sm.add_constant(d2[["is_late", "freight_value", "items_value"]].astype(float))
     lg = sm.Logit(d2["low"].astype(float), X).fit(disp=0)
     return {

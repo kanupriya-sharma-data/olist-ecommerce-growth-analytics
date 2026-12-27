@@ -6,6 +6,12 @@ import numpy as np
 from scipy import stats as st
 
 
+def order_values(con) -> np.ndarray:
+    # sorted, because a seeded random sample only repeats if the rows are in the same order
+    return np.asarray(con.execute("""SELECT round(items_value,2) AS items_value FROM fact_orders
+        WHERE items_value>0 AND order_status NOT IN ('canceled','unavailable') ORDER BY order_id""").fetchnumpy()["items_value"], float)
+
+
 def sample_size_per_arm(sd: float, mde: float, alpha=0.05, power=0.8) -> int:
     za, zb = st.norm.ppf(1 - alpha / 2), st.norm.ppf(power)
     return int(np.ceil(2 * ((za + zb) * sd / mde) ** 2))

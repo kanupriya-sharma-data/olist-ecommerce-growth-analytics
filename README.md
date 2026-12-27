@@ -11,7 +11,7 @@ Live portal: _add Streamlit URL after deploy_ | Repo CI: pipeline workflow
 | Statistics | `pipeline/stats.py` (Welch, Mann-Whitney, z-tests, logit), `experiment.py` (power, SRM, peeking) |
 | Marketing | `pipeline/marketing.py` - SYNTHETIC channel/CAC layer, labelled |
 | Portal | `app/` Streamlit, 10 pages incl. guarded SQL console |
-| Tests / CI | `tests/` (19), `.github/workflows/pipeline.yml` |
+| Tests / CI | `tests/` (20), `.github/workflows/pipeline.yml` |
 
 ## Reproduce
 ```

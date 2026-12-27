@@ -17,7 +17,8 @@ ASSUMPTIONS = {
 def build_marketing(con, seed: int = 42):
     rng = np.random.default_rng(seed)
     cust = qpl(con, """
-      SELECT customer_unique_id, date_trunc('month', first_purchase_ts)::DATE AS month FROM dim_customer""")
+      SELECT customer_unique_id, date_trunc('month', first_purchase_ts)::DATE AS month FROM dim_customer
+      ORDER BY customer_unique_id""")
     ltv = qpl(con, """
       SELECT customer_unique_id, sum(items_value) AS revenue, count(*) AS orders
       FROM fact_orders WHERE order_status NOT IN ('canceled','unavailable') GROUP BY 1""")
@@ -39,4 +40,5 @@ def build_marketing(con, seed: int = 42):
     by_month = j.group_by("month").agg(pl.len().alias("new_customers"), pl.col("spend").sum().alias("spend"),
                                        pl.col("revenue").sum().alias("revenue")).with_columns(
         (pl.col("spend") / pl.col("new_customers")).alias("blended_cac")).sort("month")
-    return by_ch, by_month
+    # rounding removes tiny floating-point differences between runs
+    return tuple(d.with_columns(pl.col(pl.Float64).round(4)) for d in (by_ch, by_month))

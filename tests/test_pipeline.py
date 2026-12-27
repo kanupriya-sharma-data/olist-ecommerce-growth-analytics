@@ -1,5 +1,6 @@
 import polars as pl, pytest
-from pipeline import clean as C, validate as V, load as L, stats as S, experiment as E
+from polars.testing import assert_frame_equal
+from pipeline import clean as C, validate as V, load as L, stats as S, experiment as E, analysis as A, marketing as M
 from pipeline.make_demo_data import generate
 
 
@@ -56,3 +57,20 @@ def test_h1_direction(env):
 
 def test_sample_size_monotonic():
     assert E.sample_size_per_arm(100, 5) > E.sample_size_per_arm(100, 10)
+
+
+def test_results_do_not_depend_on_row_order(env, tmp_path):
+    """Same data in a different row order must give the same exported numbers."""
+    raw, _, _, con = env
+    shuffled = {k: df.sample(fraction=1.0, shuffle=True, seed=5) for k, df in raw.items()}
+    con2 = L.load(C.clean(shuffled)[0], tmp_path / "shuffled.duckdb")
+    A.run_analytics(con, tmp_path / "a"); A.run_analytics(con2, tmp_path / "b")
+    for f in sorted((tmp_path / "a").glob("*.csv")):
+        assert f.read_text() == (tmp_path / "b" / f.name).read_text(), f.name
+    for x, y in zip(M.build_marketing(con), M.build_marketing(con2)):
+        assert_frame_equal(x, y)
+    a, b = E.order_values(con), E.order_values(con2)
+    assert E.simulate_ab(a) == pytest.approx(E.simulate_ab(b))
+    assert E.peeking_simulation(a, n_sims=20) == E.peeking_simulation(b, n_sims=20)
+    h1, h2 = S.run_h1(con), S.run_h1(con2)
+    assert h1 == pytest.approx(h2)

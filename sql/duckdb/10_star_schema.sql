@@ -4,7 +4,7 @@
 
 CREATE OR REPLACE TABLE dim_customer AS
 SELECT c.customer_unique_id,
-       arg_max(c.customer_state, o.order_purchase_timestamp) AS state,
+       arg_max(c.customer_state, o.order_purchase_timestamp ORDER BY o.order_id) AS state,
        min(o.order_purchase_timestamp)                       AS first_purchase_ts,
        count(*)                                              AS lifetime_orders
 FROM stg.customers c JOIN stg.orders o USING (customer_id)
@@ -33,7 +33,7 @@ WITH items AS (
   FROM stg.order_items GROUP BY order_id),
 pay AS (
   SELECT order_id, sum(payment_value) AS payment_value,
-         arg_max(payment_type, payment_value) AS main_payment_type
+         arg_max(payment_type, payment_value ORDER BY payment_sequential) AS main_payment_type
   FROM stg.payments GROUP BY order_id),
 base AS (
   SELECT o.order_id, c.customer_unique_id, c.customer_state, o.order_status,

@@ -4,7 +4,6 @@ Usage:  python -m pipeline.run_pipeline            (uses data/raw, or OLIST_RAW_
 from __future__ import annotations
 import argparse, json, logging, sys, time
 from datetime import datetime, timezone
-import numpy as np
 from pipeline import clean as C, validate as V, load as L, analysis as A, stats as S, experiment as E, marketing as M
 from pipeline.config import RAW_DIR, WAREHOUSE, EXPORT_DIR, LOG_DIR
 
@@ -51,8 +50,8 @@ def main(argv=None) -> int:
     log.info("analytics exported: %s", A.run_analytics(con))
 
     h1 = S.run_h1(con); S.write_json(h1, EXPORT_DIR / "h1_results.json")
-    ov = con.execute("SELECT items_value FROM fact_orders WHERE items_value>0 AND order_status NOT IN ('canceled','unavailable')").fetchnumpy()["items_value"]
-    ab = E.simulate_ab(np.asarray(ov, float)); peek = E.peeking_simulation(np.asarray(ov, float))
+    ov = E.order_values(con)
+    ab = E.simulate_ab(ov); peek = E.peeking_simulation(ov)
     S.write_json({"ab": ab, "peeking": peek}, EXPORT_DIR / "experiment_results.json")
     by_ch, by_mo = M.build_marketing(con)
     by_ch.write_csv(EXPORT_DIR / "mkt_by_channel.csv"); by_mo.write_csv(EXPORT_DIR / "mkt_by_month.csv")

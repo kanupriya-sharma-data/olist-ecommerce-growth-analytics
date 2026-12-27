@@ -3,6 +3,7 @@ data/raw/*
 data/*.duckdb
 logs/
 docs/TODAY.md
+tools/plan_path.txt
 .venv/
 __pycache__/
 *.pyc

@@ -1,0 +1,14 @@
+table,rows
+main.dim_customer,29131
+main.dim_date,852
+main.dim_product,4000
+main.dim_seller,600
+main.fact_order_items,34763
+main.fact_orders,30000
+stg.customers,30000
+stg.order_items,34763
+stg.orders,30000
+stg.payments,33612
+stg.products,4000
+stg.reviews,28495
+stg.sellers,600

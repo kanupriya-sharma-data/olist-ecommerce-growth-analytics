@@ -1,0 +1,8 @@
+segment,customers,avg_recency_days,avg_orders,avg_revenue,total_revenue
+At risk - high value,6632,356.6,1.0,192.71,1278085.16
+New high-value,4166,83.2,1.0,192.43,801681.78
+Lapsed,6966,422.1,1.0,49.63,345704.13
+New,6781,83.4,1.0,49.3,334331.46
+Occasional,3370,224.0,1.0,50.07,168740.26
+Champions,555,75.2,2.007,208.14,115519.82
+Repeat - cooling,285,255.1,2.011,201.28,57365.36

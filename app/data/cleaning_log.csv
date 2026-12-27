@@ -1,0 +1,9 @@
+table,rule,rows_before,rows_after,rows_changed
+orders,dedupe on order_id,30000,30000,0
+customers,dedupe on customer_id,30000,30000,0
+order_items,"dedupe on (order_id,order_item_id); drop negative price/freight",34763,34763,0
+payments,"dedupe on (order_id,payment_sequential); drop negative value",33612,33612,0
+reviews,"dedupe on (review_id, order_id), keep latest answer",28722,28495,227
+reviews,one review per order (latest); score must be 1-5,28495,28495,0
+products,dedupe on product_id; map category to English; null -> 'unknown',4000,4000,0
+sellers,dedupe on seller_id,600,600,0

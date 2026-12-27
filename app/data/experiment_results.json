@@ -1,0 +1,29 @@
+{
+  "ab": {
+    "scenario": "SIMULATION - free-shipping threshold raises order value by an assumed lift",
+    "baseline_mean_order_value": 104.77089284507804,
+    "baseline_sd": 103.07339520259985,
+    "assumed_true_lift_pct": 0.05,
+    "mde_abs": 5.238544642253903,
+    "required_n_per_arm": 6078,
+    "n_per_arm_used": 6078,
+    "control_mean": 105.7457025337282,
+    "treatment_mean": 108.92336179664363,
+    "observed_lift_pct": 0.03005000852778763,
+    "ci95_low": -0.5628153192625089,
+    "ci95_high": 6.918133845093362,
+    "t": 1.6650860789134907,
+    "p_value": 0.09592136869879143,
+    "significant": false,
+    "srm_clean_p": 0.2927474231483539,
+    "srm_broken_p": 3.5663250024476706e-11,
+    "srm_note": "p < 0.001 on the assignment counts means the experiment is invalid regardless of the outcome metric"
+  },
+  "peeking": {
+    "n_sims": 400,
+    "looks": 10,
+    "false_positive_rate_single_look": 0.0475,
+    "false_positive_rate_peeking": 0.155,
+    "nominal_alpha": 0.05
+  }
+}

@@ -1,0 +1,27 @@
+check,passed,severity,detail
+reconcile_rows_orders,true,error,raw=30000 clean=30000 drift=0.00% (limit 3%)
+reconcile_rows_customers,true,error,raw=30000 clean=30000 drift=0.00% (limit 3%)
+reconcile_rows_order_items,true,error,raw=34763 clean=34763 drift=0.00% (limit 3%)
+reconcile_rows_payments,true,error,raw=33612 clean=33612 drift=0.00% (limit 3%)
+reconcile_rows_reviews,true,error,raw=28722 clean=28495 drift=0.79% (limit 3%)
+reconcile_rows_products,true,error,raw=4000 clean=4000 drift=0.00% (limit 3%)
+reconcile_rows_sellers,true,error,raw=600 clean=600 drift=0.00% (limit 3%)
+pk_unique_orders,true,error,duplicate keys=0
+pk_unique_customers,true,error,duplicate keys=0
+pk_unique_products,true,error,duplicate keys=0
+pk_unique_sellers,true,error,duplicate keys=0
+pk_unique_order_items,true,error,duplicate keys=0
+pk_unique_reviews,true,error,duplicate keys=0
+fk_orders.customer_id->customers,true,error,orphan rows=0
+fk_order_items.order_id->orders,true,error,orphan rows=0
+fk_order_items.product_id->products,true,error,orphan rows=0
+fk_order_items.seller_id->sellers,true,error,orphan rows=0
+fk_payments.order_id->orders,true,error,orphan rows=0
+fk_reviews.order_id->orders,true,error,orphan rows=0
+delivered_after_purchase,true,error,violations=0
+approved_after_purchase,true,error,violations=0
+delivered_has_date,true,warn,missing=53 (0.18%)
+payments_match_items,true,warn,99.10% of orders within BRL 1.0
+review_score_range,true,error,all scores in 1..5
+price_positive,true,error,all prices > 0
+no_null_keys,true,error,null keys=0

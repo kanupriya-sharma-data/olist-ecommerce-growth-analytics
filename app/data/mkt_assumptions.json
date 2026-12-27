@@ -1,0 +1,18 @@
+{
+  "channel_mix": {
+    "Paid Social": 0.3,
+    "Paid Search": 0.25,
+    "Organic": 0.25,
+    "Email/CRM": 0.08,
+    "Affiliates": 0.12
+  },
+  "cac_per_new_customer_BRL": {
+    "Paid Social": 38,
+    "Paid Search": 45,
+    "Organic": 0,
+    "Email/CRM": 6,
+    "Affiliates": 28
+  },
+  "gross_margin": 0.25,
+  "note": "SYNTHETIC: channel assignment and CAC are invented for practice. Never present as real Olist spend."
+}

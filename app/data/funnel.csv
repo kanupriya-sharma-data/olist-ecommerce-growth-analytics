@@ -1,6 +1,6 @@
 stage,orders,pct_of_created,ord
-1 Created,30000,1.0,1
-2 Approved,29602,0.9867,2
-3 Shipped,29284,0.9761,3
-4 Delivered,28902,0.9634,4
-5 Reviewed,28443,0.9481,5
+1 Created,99441,1.0,1
+2 Approved,99281,0.9984,2
+3 Shipped,97658,0.9821,3
+4 Delivered,96476,0.9702,4
+5 Reviewed,95830,0.9637,5

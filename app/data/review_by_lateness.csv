@@ -1,11 +1,11 @@
 delivery,review_score,orders
-Late,1,936
-Late,2,388
-Late,3,545
-Late,4,605
-Late,5,803
-On time,1,1304
-On time,2,758
-On time,3,2036
-On time,4,5586
-On time,5,15482
+Late,1,3540
+Late,2,602
+Late,3,873
+Late,4,944
+Late,5,1703
+On time,1,5815
+On time,2,2319
+On time,3,7044
+On time,4,17944
+On time,5,55046

@@ -11,7 +11,7 @@ Live portal: _add Streamlit URL after deploy_ | Repo CI: pipeline workflow
 | Statistics | `pipeline/stats.py` (Welch, Mann-Whitney, z-tests, logit), `experiment.py` (power, SRM, peeking) |
 | Marketing | `pipeline/marketing.py` - SYNTHETIC channel/CAC layer, labelled |
 | Portal | `app/` Streamlit, 10 pages incl. guarded SQL console |
-| Tests / CI | `tests/` (20), `.github/workflows/pipeline.yml` |
+| Tests / CI | `tests/` (21), `.github/workflows/pipeline.yml` |
 
 ## Reproduce
 ```
@@ -23,4 +23,6 @@ streamlit run app/streamlit_app.py
 pytest -q
 ```
 Findings: fill from the real-data run (Day-by-day guide in `docs/DAILY_GUIDE.md`).
-Data note: Olist dataset from Kaggle; raw CSVs are not committed.
+Data note: [Brazilian E-Commerce Public Dataset by Olist](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce), licensed
+[CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Raw CSVs are not committed. The files in `app/data/` are aggregates
+derived from it and are shared under the same licence. The `mkt_*` files also contain synthetic marketing data.

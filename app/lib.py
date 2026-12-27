@@ -46,6 +46,13 @@ def brl(x: float) -> str:
     return f"R$ {x:,.0f}"
 
 
+def month1_retention(cohorts: pd.DataFrame) -> float:
+    """Share of all customers who bought again one month after their first purchase.
+    Every customer counts once, so a tiny cohort cannot distort the result."""
+    returned = cohorts.loc[cohorts.month_index == 1, "active_customers"].sum()
+    return returned / cohorts.drop_duplicates("cohort_month").cohort_size.sum()
+
+
 def style(fig, h=380):
     fig.update_layout(height=h, margin=dict(l=10, r=10, t=40, b=10), template="plotly_white",
                       font=dict(family="Inter, system-ui, sans-serif", size=13),

@@ -21,3 +21,11 @@ def test_sql_console_blocks_dangerous_queries():
     for q in ["DROP TABLE x", "select 1; select 2", "select * from read_csv('/etc/passwd')", "copy x to 'y'", "attach 'a.db'"]:
         assert safe(q)[0] is None
     assert safe("SELECT * FROM monthly_kpis -- note")[0] == "SELECT * FROM monthly_kpis"
+
+
+def test_month1_retention_is_not_distorted_by_a_tiny_cohort():
+    import pandas as pd
+    from lib import month1_retention
+    c = pd.DataFrame({"cohort_month": ["2016-12", "2016-12", "2017-01", "2017-01"], "month_index": [0, 1, 0, 1],
+                      "active_customers": [1, 1, 999, 4], "cohort_size": [1, 1, 999, 999]})
+    assert month1_retention(c) == pytest.approx(5 / 1000)  # a simple average of the two cohorts gives about 50%

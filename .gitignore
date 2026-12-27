@@ -2,6 +2,7 @@ data/raw/*
 !data/raw/.gitkeep
 data/*.duckdb
 logs/
+docs/TODAY.md
 .venv/
 __pycache__/
 *.pyc

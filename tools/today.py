@@ -1,10 +1,10 @@
-"""Print one day's checklist: the full study plan (if available) plus the project row of docs/DAILY_GUIDE.md.
+"""Print one day's checklist: the full study plan (if available) plus the project task in docs/DAILY_GUIDE.md.
 
     python tools/today.py                    today; also saves docs/TODAY.md, with clickable links
     python tools/today.py --date 2027-01-04  preview another day (saves nothing)
 
 The study plan is a private file, so it is not in this repo. Its location goes in tools/plan_path.txt
-(ignored by Git). Without that file, only the project row is shown.
+(ignored by Git). Without that file, only the project task is shown.
 """
 import argparse
 import re
@@ -17,9 +17,6 @@ DOCS = ROOT / "docs"
 PLAN_PATH = ROOT / "tools" / "plan_path.txt"
 START = date(2026, 12, 27)  # day01
 MONTHS = {"Dec": (2026, 12), "Jan": (2027, 1), "Feb": (2027, 2)}
-
-# Build tasks containing work Kanupriya must learn, so Claude may not write it.
-LEARN = re.compile(r"\bquery\b|port star schema|yourself|your own|your words|\bDAX\b|findings(?! placeholder)|memo", re.I)
 
 # Claude rule for each block of the study plan (first match on the block heading wins).
 BLOCK_RULES = [
@@ -78,41 +75,26 @@ def plain(line):
 
 # ---------- project guide ----------
 def read_guide(text):
-    """Return [(first_day, last_day, task, done_when)] from the guide's table."""
-    rows = []
+    """Return {day: (task, done_when, claude_may_write)} from the guide's tables."""
+    rows = {}
     for line in text.splitlines():
         cells = [c.strip() for c in line.strip().strip("|").split("|")]
-        when = re.fullmatch(r"(?:[A-Z][a-z]{2} )?(\d{1,2})(?:-(\d{1,2}))? (Dec|Jan|Feb)", cells[0])
-        if when and len(cells) == 3:
-            year, month = MONTHS[when[3]]
-            rows.append((date(year, month, int(when[1])), date(year, month, int(when[2] or when[1])), cells[1], cells[2]))
+        when = re.fullmatch(r"[A-Z][a-z]{2} (\d{1,2}) (Dec|Jan|Feb)", cells[0])
+        if when and len(cells) == 4:
+            year, month = MONTHS[when[2]]
+            rows[date(year, month, int(when[1]))] = (cells[1], cells[2], cells[3].lower() == "yes")
     return rows
 
 
-def todays_part(task, first, last, day):
-    """For 'one ... per day: a, b, c' rows, pick the item for this day."""
-    items = [i.strip() for i in task.rpartition(":")[2].split(",")]
-    if re.search(r"\bone\b.*\bper day\b", task, re.I) and len(items) == (last - first).days + 1:
-        return items[(day - first).days]
-    return None
-
-
 def project_lines(day, rows):
-    row = next((r for r in rows if r[0] <= day <= r[1]), None)
-    if row is None:
-        return ["No project row for this date."]
-    first, last, task, done = row
-    part = todays_part(task, first, last, day)
-    if LEARN.search(task):
-        rule = "NO for the SQL, stats or findings: you write them. Setup help, errors after 15 minutes and review are fine."
-    else:
+    if day not in rows:
+        return ["No project task for this date."]
+    task, done, claude_may_write = rows[day]
+    if claude_may_write:
         rule = "YES, for setup, boilerplate, errors after 15 minutes and review."
-    lines = [f"- [ ] {task}"]
-    if part:
-        lines.append(f"- [ ] Today's part: {part}")
-    if last > first:
-        lines.append(f"(day {(day - first).days + 1} of {(last - first).days + 1} for this row)")
-    return lines + [f"Done when: {done}", f"Claude allowed? {rule}"]
+    else:
+        rule = "NO, you write this. Setup help, errors after 15 minutes and review are fine."
+    return [f"Claude allowed? {rule}", "", f"- [ ] {task}", f"Done when: {done}"]
 
 
 # ---------- output ----------
@@ -122,7 +104,7 @@ def checklist(day, rows, plan_text=None):
     lines = [f"# {found[0]}" if found else f"# {day:%a} {day.day} {day:%b %Y}", ""]
     for name, items in found[1] if found else []:
         lines += [f"## {name}", f"Claude allowed? {block_rule(name)}", "", *items, ""]
-    lines += ["## Olist project guide", *project_lines(day, rows), ""]
+    lines += ["## Olist project task", *project_lines(day, rows), ""]
     number = (day - START).days + 1
     lines += [
         "## Finish the day",
